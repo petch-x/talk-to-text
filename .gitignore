@@ -1,0 +1,6 @@
+/target/
+/dist/
+/models/*.bin
+/models/*.part
+.DS_Store
+*.log

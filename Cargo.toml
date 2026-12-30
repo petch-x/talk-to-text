@@ -1,0 +1,56 @@
+[package]
+name = "talk-to-text"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Thai push-to-talk speech to text with Lomasub-open, running entirely on your Mac"
+license = "MIT"
+
+[lib]
+name = "talk_to_text"
+path = "src/lib.rs"
+
+[[bin]]
+name = "talk-to-text"
+path = "src/main.rs"
+
+[dependencies]
+arboard = "3.7.0"
+cpal = "0.18.2"
+core-foundation = "0.9.4"
+core-graphics = "0.23.2"
+eframe = "0.38.1"
+macos-accessibility-client = "0.0.2"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", features = [
+    "NSApplication",
+    "NSRunningApplication",
+    "NSPanel",
+    "NSWindow",
+    "NSView",
+    "NSBox",
+    "NSTextField",
+    "NSColor",
+    "NSFont",
+    "NSFontDescriptor",
+    "NSScreen",
+    "NSControl",
+    "NSGraphics",
+    "NSResponder",
+    "objc2-core-foundation",
+] }
+objc2-foundation = "0.3.2"
+png = "0.18.1"
+rubato = "5.1.1"
+tray-icon = { version = "0.24.2", default-features = false }
+unicode-segmentation = "1"
+whisper-rs = "0.16.0"
+
+[dev-dependencies]
+hound = "3.5.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
