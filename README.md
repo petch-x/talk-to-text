@@ -153,9 +153,9 @@ open dist/TalkToText.app
 | ไฟล์ | หน้าที่ |
 |---|---|
 | [`src/main.rs`](src/main.rs) | ตั้งค่าหน้าต่าง 600×960 และเริ่ม eframe |
-| [`src/app.rs`](src/app.rs) | สถานะและ layout ของ GUI, วาดปุ่ม/คลื่นเสียง/การ์ด/ช่องตั้งค่าปุ่ม, เธรดโมเดล, วางข้อความทีละช่วง, วงจรชีวิตหน้าต่าง-เบื้องหลัง, รวม event จากปุ่มลัดและ tray |
+| [`src/app.rs`](src/app.rs) + [`src/app/`](src/app) | สถานะและ layout ของ GUI, วาดปุ่ม/คลื่นเสียง/การ์ด/ช่องตั้งค่าปุ่ม, เธรดโมเดล, วางข้อความทีละช่วง, วงจรชีวิตหน้าต่าง-เบื้องหลัง, รวม event จากปุ่มลัดและ tray — แยกโมดูลย่อย: `theme` (สี/ฟอนต์), `engine` (เธรดโมเดล), `session` (บันทึก/ถอดเสียง), `hotkeys` (ปุ่มลัด/ตั้งค่า), `background` (tray/HUD/หน้าต่าง), `capture` (จับชุดปุ่ม), `ui`/`widgets` (การ์ด/วิดเจ็ต), `tests` |
 | [`src/hud.rs`](src/hud.rs) | HUD ลอยกลางขอบบนจอ: `NSPanel` คลิกทะลุอยู่เหนือทุกหน้าต่าง, แคปซูล `NSBox`, คลื่น 9 แท่งจากระดับเสียงจริง/แอนิเมชัน และข้อความสถานะไทย |
-| [`src/shortcut.rs`](src/shortcut.rs) | ปุ่มสำเร็จรูป 3 แบบ, `CustomShortcut` + ตาราง virtual keycode, event tap, encode/decode ปุ่มลัด, สิทธิ์ Accessibility, วางข้อความ, บันทึกค่า |
+| [`src/shortcut.rs`](src/shortcut.rs) + [`src/shortcut/`](src/shortcut) | ปุ่มสำเร็จรูป 3 แบบ, `CustomShortcut` + ตาราง virtual keycode, event tap, encode/decode ปุ่มลัด, สิทธิ์ Accessibility, วางข้อความ, บันทึกค่า — แยกโมดูลย่อย: `binding`, `listener`, `system`, `prefs`, `tests` |
 | [`src/streaming.rs`](src/streaming.rs) | `LocalAgreement` รวมข้อความเฉพาะ prefix ที่สองสมมติฐานติดกันเห็นตรงกัน โดยไม่ตัดกลาง grapheme ไทย |
 | [`src/tray.rs`](src/tray.rs) | สร้าง tray icon จาก PNG ในตัว, เมนูไทย, checkmark ปุ่มลัด/กำหนดเอง/เรียลไทม์, ส่งต่อ action ไปยัง `App::logic` |
 | [`src/audio.rs`](src/audio.rs) | บันทึกเสียงด้วย cpal, ผสมโมโน, resample, snapshot ระหว่างบันทึก, ตรวจเสียงพูด, คำนวณคลื่นเสียง |
